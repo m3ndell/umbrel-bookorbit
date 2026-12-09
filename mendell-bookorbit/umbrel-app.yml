@@ -3,7 +3,7 @@ id: mendell-bookorbit
 name: BookOrbit
 tagline: Deine Bibliothek für E-Books, Comics und Hörbücher
 category: media
-version: "3.11.0"
+version: "3.12.0"
 port: 8909
 description: >-
   BookOrbit verwaltet deine digitale Bibliothek mit Web-Reader, Metadaten,
@@ -32,12 +32,10 @@ icon: https://raw.githubusercontent.com/bookorbit/bookorbit/v3.9.0/docs/images/b
 gallery:
   - https://raw.githubusercontent.com/bookorbit/bookorbit/v3.9.0/docs/images/dashboard-overview.png
 releaseNotes: >-
-  BookOrbit 3.11.0 ergänzt neue Darstellungen für den Nostalgia-Leuchteffekt,
-  Datei-Uploads zur Erfüllung offener Buchanfragen und persönliche Halbstern-Bewertungen.
-  Neu sind außerdem Smart-Scope-Vorlagen, Serienunterteilung nach Bänden,
-  Kapiteln und Heften sowie schreibgeschützte Bibliotheken auf Netzlaufwerken.
-  Weitere Änderungen betreffen den Buchraster, Statistiken und Lesernotizen.
-  Vollständige Änderungen: https://github.com/bookorbit/bookorbit/releases/tag/v3.11.0
+  BookOrbit 3.12.0 ergänzt gemeinsam nutzbare Story Guides, Stapelverarbeitung
+  für Read-Aloud und Story Guides sowie den Import von Markierungen aus CSV und JSON.
+  Weitere Änderungen betreffen Hörbuchsuche, Erfolge, Bandnamen und Sicherheit.
+  Vollständige Änderungen: https://github.com/bookorbit/bookorbit/releases/tag/v3.12.0
 
 
   Hinweis für direkte Updates von 3.6 oder älter: Seit 3.7 entfernt die

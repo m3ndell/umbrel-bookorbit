@@ -1,8 +1,8 @@
 # BookOrbit für Umbrel
 
-Ein unabhängiger Community App Store von **m3ndell**, der ausschließlich **BookOrbit 3.11.0** enthält. Kein offizieller Store von Umbrel, Big Bear oder BookOrbit.
+Ein unabhängiger Community App Store von **m3ndell**, der ausschließlich **BookOrbit 3.12.0** enthält. Kein offizieller Store von Umbrel, Big Bear oder BookOrbit.
 
-Dieses Paket enthält **BookOrbit 3.11.0** mit getrennten Mounts für Bücher und Hörbücher.
+Dieses Paket enthält **BookOrbit 3.12.0** mit getrennten Mounts für Bücher und Hörbücher.
 
 ## Installation
 
@@ -71,9 +71,9 @@ nicht mehr verwendet.
 
 ## Version und Umfang
 
-- BookOrbit **3.11.0**, auf den geprüften Multiarch-Image-Digest festgelegt.
+- BookOrbit **3.12.0**, auf den veröffentlichten Multiarch-Image-Digest festgelegt (AMD64 geprüft).
 - PostgreSQL **18 mit pgvector**, ebenfalls auf einen Multiarch-Digest festgelegt.
-- `linux/amd64` und `linux/arm64` werden von beiden Images angeboten; kein ARMv7-Paket.
+- `linux/amd64` ist das geprüfte Zielsystem; ARM64 wird für dieses Update nicht getestet.
 - Web-Reader, Bibliothek, OPDS und Geräteanbindungen gehören zum Hauptcontainer.
 - Die optionalen separaten Kokoro-TTS- und Read-Aloud-Worker sind nicht enthalten. Read-Aloud-Erzeugung benötigt einen zusätzlich eingerichteten Worker.
 - Künftige Releases werden nicht automatisch über einen `latest`-Tag eingespielt. Für Updates müssen Manifest und Image-Digest gemeinsam geändert werden.
