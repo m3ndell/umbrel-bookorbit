@@ -1,81 +1,80 @@
-# BookOrbit für Umbrel
+# BookOrbit for Umbrel
 
-Ein unabhängiger Community App Store von **m3ndell**, der ausschließlich **BookOrbit 3.12.0** enthält. Kein offizieller Store von Umbrel, Big Bear oder BookOrbit.
+An independent community app store by **m3ndell**, containing only **BookOrbit 3.12.0**. Not an official store of Umbrel, Big Bear, or BookOrbit.
 
-Dieses Paket enthält **BookOrbit 3.12.0** mit getrennten Mounts für Bücher und Hörbücher.
+This package includes **BookOrbit 3.12.0** with separate mounts for books and audiobooks.
 
 ## Installation
 
-1. In Umbrel den **App Store** öffnen und im Menü **Community App Stores** wählen (die Bezeichnung hängt von der umbrelOS-Version ab).
-2. Diese Repository-Adresse hinzufügen:
+1. Open the **App Store** in Umbrel and select **Community App Stores** from the menu (the label depends on the umbrelOS version).
+2. Add this repository address:
 
    ```text
    https://github.com/m3ndell/umbrel-bookorbit
    ```
 
-3. Im Store **Mendell BookOrbit** die App **BookOrbit** installieren.
-4. BookOrbit öffnen. Das von Umbrel angezeigte App-Passwort im Feld **Setup Token** eingeben und einen eigenen Administrator mit eigenem Passwort anlegen.
-5. Bücher hochladen oder unter den Umbrel-App-Einstellungen einen vorhandenen Bücherordner auswählen; in BookOrbit **`/books`** als Bibliothek hinzufügen. Für Hörbücher gibt es eine eigene Ordnerauswahl **Hörbücher** mit dem Containerpfad **`/audiobooks`**. Die Ordnerauswahl und Umgebungsvariablen im UI benötigen eine umbrelOS-Version, die diese Funktionen unterstützt. Der Standardordner funktioniert unabhängig davon.
+3. Install **BookOrbit** from the **Mendell BookOrbit** store.
+4. Open BookOrbit. Enter the app password displayed by Umbrel in the **Setup Token** field and create your own administrator account and password.
+5. Upload books or select an existing books folder in the Umbrel app settings; add **`/books`** as a library in BookOrbit. Audiobooks have a separate **Audiobooks** folder selector with the container path **`/audiobooks`**. Folder selection and environment variables in the UI require an umbrelOS version supporting these features. The default folder works independently of these features.
 
-Standardadresse: `http://umbrel.local:8909` beziehungsweise die in Umbrel konfigurierte Geräteadresse mit Port `8909`.
+Default address: `http://umbrel.local:8909`, or the device address configured in Umbrel with port `8909`.
 
-## Speicherung und Konfiguration
+## Storage and configuration
 
-Die App-ID ist `mendell-bookorbit`, der Store-Präfix `mendell`. Unter `<Umbrel-App-Datenverzeichnis>/mendell-bookorbit/data/` liegen:
+The app ID is `mendell-bookorbit`, and the store prefix is `mendell`. The following folders are located under `<Umbrel app data directory>/mendell-bookorbit/data/`:
 
-| Ordner | Inhalt |
+| Folder | Contents |
 | --- | --- |
-| `app/` | BookOrbit-Anwendungsdaten, Cover und interne Dateien |
-| `books/` | Standard-Bibliothek, im Container `/books` |
-| `audiobooks/` | Standard-Hörbücherordner, im Container `/audiobooks` |
-| `postgres/` | PostgreSQL-Datenbank einschließlich pgvector |
+| `app/` | BookOrbit application data, covers, and internal files |
+| `books/` | Default library, mounted at `/books` |
+| `audiobooks/` | Default audiobook folder, mounted at `/audiobooks` |
+| `postgres/` | PostgreSQL database including pgvector |
 
-Über **Einstellungen → Ordner** kannst du Bücher und Hörbücher getrennt auf vorhandene NAS-Ordner legen. Der gewählte Ordner ersetzt jeweils den Standard-Mount unter `/books` beziehungsweise `/audiobooks`. Beide Ordner müssen für UID/GID `1000:1000` beschreibbar sein; das Paket ändert die Besitzrechte ausgewählter externer Ordner nicht automatisch. BookOrbit kann Dateien in diesen Ordnern bearbeiten, wenn entsprechende Funktionen benutzt werden.
+Under **Settings → Folders**, you can assign separate existing NAS folders to books and audiobooks. Each selected folder replaces the default mount at `/books` or `/audiobooks`, respectively. Both folders must be writable by UID/GID `1000:1000`; the package does not automatically change ownership of selected external folders. BookOrbit can modify files in these folders when the corresponding features are used.
 
-Für Hörbücher in BookOrbit eine Bibliothek für `/audiobooks` hinzufügen. Der Ordnerdialog beginnt jetzt bei `/`, damit beide Mounts auswählbar sind. Bücher und Hörbücher werden weiterhin dauerhaft in ihren getrennten Ordnern gespeichert.
+For audiobooks, add a library for `/audiobooks` in BookOrbit. The folder picker now starts at `/` so both mounts can be selected. Books and audiobooks remain persistently stored in their separate folders.
 
-Unter **Einstellungen → Umgebung** können `APP_URL` und `TZ` gesetzt werden, etwa `https://books.example.com` und `Europe/Berlin`. Für Kobo, E-Mail-Links und OIDC muss `APP_URL` die tatsächlich erreichbare Adresse sein. Ein Eintrag dort richtet keinen Tunnel ein. Auf älteren Umbrel-Versionen sind diese Werte in der Compose-Konfiguration anzupassen; lokale Änderungen können bei Store-Updates überschrieben werden.
+Under **Settings → Environment**, you can set `APP_URL` and `TZ`, for example `https://books.example.com` and `Europe/Berlin`. For Kobo, email links, and OIDC, `APP_URL` must be the actual reachable address. Setting it does not establish a tunnel. On older Umbrel versions, these values must be adjusted in the Compose configuration; local changes may be overwritten by store updates.
 
-BookOrbit nutzt eigene Benutzerkonten. Der zusätzliche Umbrel-Proxy-Login ist deaktiviert, damit OPDS, Kobo und KOReader funktionieren. Datenbank und App veröffentlichen keine zusätzlichen direkten Host-Ports; Umbrel stellt den App-Proxy bereit.
+BookOrbit uses its own user accounts. The additional Umbrel proxy login is disabled to allow OPDS, Kobo, and KOReader to work. The database and app do not expose additional direct host ports; Umbrel provides the app proxy.
 
-Secrets werden von Umbrel bereitgestellt beziehungsweise getrennt über `derive_entropy` abgeleitet. Sie bleiben bei normalen App-Updates stabil. Für eine vollständige Wiederherstellung müssen neben den Daten auch die bisherigen Secrets erhalten bleiben.
+Secrets are provided by Umbrel or derived separately using `derive_entropy`. They remain stable during normal app updates. A complete restoration requires preserving the original secrets as well as the data.
 
-## Vorhandene Big-Bear-Installation
+## Existing Big Bear installation
 
-Diese App hat eine eigene ID und installiert sich als separate Instanz. Es gibt **keine automatische Übernahme** einer bisherigen Installation. Die ursprüngliche BookOrbit-Konfiguration konnte in den verfügbaren Forks und Archivfunden nicht verifiziert werden.
+This app has its own ID and installs as a separate instance. There is **no automatic migration** from an existing installation. The original BookOrbit configuration could not be verified in the available forks and archived material.
 
-Die alte App vorerst behalten und vor einem Umzug Bücher, App-Daten, Datenbank und die bisherigen Secrets sichern. Für ein konsistentes Datenbank-Backup PostgreSQL-Werkzeuge verwenden oder die alte Instanz während einer vollständigen Dateisicherung stoppen. Eine laufende PostgreSQL-Datenablage nicht einfach kopieren. Datenverzeichnis-Kopien sind außerdem an die PostgreSQL-Hauptversion gebunden; bei unterschiedlichen Versionen ist ein logischer Export/Import nötig.
+Keep the old app for now and back up books, application data, the database, and existing secrets before migrating. For a consistent database backup, use PostgreSQL tools or stop the old instance during a complete file backup. Do not simply copy a running PostgreSQL data directory. Data directory copies are also tied to the PostgreSQL major version; different versions require a logical export/import.
 
-Das alte `JWT_SECRET` und vorhandene Verschlüsselungsschlüssel müssen bei einem vollständigen Umzug erhalten bleiben. Bei älteren BookOrbit-Versionen ohne eigenen Podcast-Schlüssel verlangt Upstream zunächst das bisherige `JWT_SECRET` als `PODCAST_ENCRYPTION_KEY`. Bibliothekspfade sind ebenfalls abzugleichen. Ohne die alte Konfiguration kann dieses Repository keinen sicheren automatischen Umzug anbieten. Die neue Instanz erst nach erfolgreicher Prüfung als Ersatz verwenden und die alte App erst nach gesichertem Backup entfernen.
+The old `JWT_SECRET` and existing encryption keys must be preserved for a complete migration. For older BookOrbit versions without a separate podcast key, upstream initially requires the existing `JWT_SECRET` as `PODCAST_ENCRYPTION_KEY`. Library paths must also be reconciled. Without the old configuration, this repository cannot offer a safe automatic migration. Only use the new instance as a replacement after successful verification, and remove the old app only after securing a backup.
 
-## Update von 3.6 auf 3.7
+## Updating from 3.6 to 3.7
 
-**BookOrbit 3.7.0 entfernt die Podcast-Funktion.** Beim ersten Start führt der
-Upstream-Entrypoint automatisch die Migration
-[`0132_drop_podcasts.sql`](https://github.com/bookorbit/bookorbit/blob/v3.7.0/server/src/db/migrations/0132_drop_podcasts.sql)
-aus. Sie löscht die Podcast-Tabellen einschließlich Feed-Abonnements,
-Episodeninformationen, Lesezeichen, Warteschlangen und Hörverlauf. Auch
-Podcast-bezogene Spalten der Bibliotheks-, Sammlungs- und Smart-Scope-Tabellen
-werden entfernt. Das Store-Update führt selbst keine Migration auf deinem NAS
-aus; dies geschieht erst, wenn dort der neue BookOrbit-Container startet.
+**BookOrbit 3.7.0 removes the podcast feature.** On first startup, the
+upstream entrypoint automatically runs the migration
+[`0132_drop_podcasts.sql`](https://github.com/bookorbit/bookorbit/blob/v3.7.0/server/src/db/migrations/0132_drop_podcasts.sql).
+It deletes podcast tables, including feed subscriptions, episode information,
+bookmarks, queues, and listening history. Podcast-related columns in the
+library, collection, and smart scope tables are also removed. The store update
+itself does not perform a migration on your NAS; this happens only when the
+new BookOrbit container starts there.
 
-Vor der Installation ein vollständiges, konsistentes Backup von Datenbank und
-App-Daten einschließlich Secrets anlegen. Ein späterer Wechsel zurück zum
-3.6-Image allein stellt gelöschte Daten nicht wieder her. Wer Podcast-Daten
-behalten muss, sollte bei 3.6 bleiben, bis sie gesichert oder exportiert sind.
+Before installation, create a complete, consistent backup of the database and
+application data, including secrets. Switching back to the 3.6 image alone
+will not restore deleted data. Anyone who needs to retain podcast data should
+stay on 3.6 until that data has been backed up or exported.
 
-Bücher und Hörbücher behalten ihre bisherigen Mounts `/books` und
-`/audiobooks`. PostgreSQL-Version und vorhandene Schlüssel bleiben unverändert.
-Die bestehenden Podcast-Schlüssel werden nicht gelöscht, auch wenn 3.7 sie
-nicht mehr verwendet.
+Books and audiobooks retain their existing mounts at `/books` and
+`/audiobooks`. The PostgreSQL version and existing keys remain unchanged.
+Existing podcast keys are not deleted, even though 3.7 no longer uses them.
 
-## Version und Umfang
+## Version and scope
 
-- BookOrbit **3.12.0**, auf den veröffentlichten Multiarch-Image-Digest festgelegt (AMD64 geprüft).
-- PostgreSQL **18 mit pgvector**, ebenfalls auf einen Multiarch-Digest festgelegt.
-- `linux/amd64` ist das geprüfte Zielsystem; ARM64 wird für dieses Update nicht getestet.
-- Web-Reader, Bibliothek, OPDS und Geräteanbindungen gehören zum Hauptcontainer.
-- Die optionalen separaten Kokoro-TTS- und Read-Aloud-Worker sind nicht enthalten. Read-Aloud-Erzeugung benötigt einen zusätzlich eingerichteten Worker.
-- Künftige Releases werden nicht automatisch über einen `latest`-Tag eingespielt. Für Updates müssen Manifest und Image-Digest gemeinsam geändert werden.
+- BookOrbit **3.12.0**, pinned to the published multi-architecture image digest (AMD64 verified).
+- PostgreSQL **18 with pgvector**, also pinned to a multi-architecture digest.
+- `linux/amd64` is the verified target platform; ARM64 is not tested for this update.
+- The web reader, library, OPDS, and device integrations are included in the main container.
+- The optional separate Kokoro TTS and Read-Aloud workers are not included. Read-Aloud generation requires an additional configured worker.
+- Future releases are not automatically installed via a `latest` tag. Updates require changing the manifest and image digest together.
 
-Quellen und Recherchegrenzen stehen in [SOURCES.md](SOURCES.md). Die Konfiguration wurde statisch geprüft; ein Installations- und Funktionstest auf echter Umbrel-Hardware steht aus.
+Sources and research limitations are documented in [SOURCES.md](SOURCES.md). The configuration has been statically reviewed; installation and functional testing on actual Umbrel hardware are still pending.
