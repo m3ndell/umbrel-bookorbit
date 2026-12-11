@@ -1,27 +1,27 @@
 manifestVersion: 1
 id: mendell-bookorbit
 name: BookOrbit
-tagline: Deine Bibliothek für E-Books, Comics und Hörbücher
+tagline: Your library for e-books, comics, and audiobooks
 category: media
 version: "3.12.0"
 port: 8909
 description: >-
-  BookOrbit verwaltet deine digitale Bibliothek mit Web-Reader, Metadaten,
-  Lesefortschritt, OPDS, Kobo- und KOReader-Anbindung sowie mehreren Benutzern.
+  BookOrbit manages your digital library with a web reader, metadata,
+  reading progress, OPDS, Kobo and KOReader integration, and multi-user support.
 
 
-  Ersteinrichtung: Verwende das von Umbrel angezeigte App-Passwort als Setup-Token.
-  Erstelle anschließend dein eigenes Administratorkonto mit einem eigenen Passwort.
+  Initial setup: Use the app password displayed by Umbrel as the setup token.
+  Then create your own administrator account with your own password.
 
 
-  Lade Bücher im Web-Interface hoch oder wähle unter Einstellungen → Ordner einen
-  vorhandenen Bücher- oder Hörbücherordner. Füge in BookOrbit /books für Bücher
-  und /audiobooks für Hörbücher als Bibliothek hinzu.
+  Upload books through the web interface or select an existing book or audiobook
+  folder under Settings → Folders. In BookOrbit, add /books for books
+  and /audiobooks for audiobooks as libraries.
 
 
-  Für externe Geräte, Kobo, E-Mail-Links und OIDC muss APP_URL der tatsächlich
-  verwendeten Serveradresse entsprechen. Sie kann unter Einstellungen → Umgebung
-  angepasst werden. Ein vorhandener Big-Bear-Datenbestand wird nicht automatisch übernommen.
+  For external devices, Kobo, email links, and OIDC, APP_URL must match the actual
+  server address. It can be adjusted under Settings → Environment.
+  Existing Big Bear data is not migrated automatically.
 developer: BookOrbit
 website: https://bookorbit.app
 repo: https://github.com/bookorbit/bookorbit
@@ -32,40 +32,40 @@ icon: https://raw.githubusercontent.com/bookorbit/bookorbit/v3.9.0/docs/images/b
 gallery:
   - https://raw.githubusercontent.com/bookorbit/bookorbit/v3.9.0/docs/images/dashboard-overview.png
 releaseNotes: >-
-  BookOrbit 3.12.0 ergänzt gemeinsam nutzbare Story Guides, Stapelverarbeitung
-  für Read-Aloud und Story Guides sowie den Import von Markierungen aus CSV und JSON.
-  Weitere Änderungen betreffen Hörbuchsuche, Erfolge, Bandnamen und Sicherheit.
-  Vollständige Änderungen: https://github.com/bookorbit/bookorbit/releases/tag/v3.12.0
+  BookOrbit 3.12.0 adds shareable Story Guides, batch processing for Read-Aloud
+  and Story Guides, and highlight imports from CSV and JSON.
+  Other changes cover audiobook search, achievements, volume names, and security.
+  Full release notes: https://github.com/bookorbit/bookorbit/releases/tag/v3.12.0
 
 
-  Hinweis für direkte Updates von 3.6 oder älter: Seit 3.7 entfernt die
-  automatische Upstream-Datenbankmigration die Podcast-Tabellen einschließlich
-  Lesezeichen, Warteschlangen und Hörverlauf. Vor dem Update ein vollständiges
-  Backup anlegen; ein Image-Downgrade stellt diese Daten nicht wieder her.
-  Die optionalen separaten TTS- und Read-Aloud-Worker sind nicht enthalten.
+  Note for direct upgrades from 3.6 or earlier: Since 3.7, the automatic upstream
+  database migration removes podcast tables, including bookmarks, queues, and
+  listening history. Create a full backup before upgrading; downgrading the image
+  will not restore this data.
+  The optional separate TTS and Read-Aloud workers are not included.
 dependencies: []
 storage:
   dataRoot: data
 folderAccess:
   - id: books
-    name: Bücher
-    note: Dein Bücherordner erscheint in BookOrbit als /books. BookOrbit benötigt Schreibrechte für UID/GID 1000.
+    name: Books
+    note: Your books folder appears in BookOrbit as /books. BookOrbit requires write access for UID/GID 1000.
     mounts:
       - service: app
         targetPath: /books
   - id: audiobooks
-    name: Hörbücher
-    note: Dein Hörbücherordner erscheint in BookOrbit als /audiobooks. BookOrbit benötigt Schreibrechte für UID/GID 1000.
+    name: Audiobooks
+    note: Your audiobooks folder appears in BookOrbit as /audiobooks. BookOrbit requires write access for UID/GID 1000.
     mounts:
       - service: app
         targetPath: /audiobooks
 environment:
   - name: APP_URL
     services: [app]
-    note: Vollständige erreichbare Serveradresse, z. B. https://books.example.com. Standard ist http://umbrel.local:8909.
+    note: Full reachable server address, e.g. https://books.example.com. Defaults to http://umbrel.local:8909.
   - name: TZ
     services: [app]
-    note: Zeitzone, z. B. Europe/Berlin. Standard ist UTC.
+    note: Time zone, e.g. Europe/Berlin. Defaults to UTC.
 path: ""
 defaultUsername: ""
 deterministicPassword: true
