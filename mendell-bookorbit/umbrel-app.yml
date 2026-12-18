@@ -3,7 +3,7 @@ id: mendell-bookorbit
 name: BookOrbit
 tagline: Your library for e-books, comics, and audiobooks
 category: media
-version: "3.12.0"
+version: "3.13.0"
 port: 8909
 description: >-
   BookOrbit manages your digital library with a web reader, metadata,
@@ -32,17 +32,19 @@ icon: https://raw.githubusercontent.com/bookorbit/bookorbit/v3.9.0/docs/images/b
 gallery:
   - https://raw.githubusercontent.com/bookorbit/bookorbit/v3.9.0/docs/images/dashboard-overview.png
 releaseNotes: >-
-  BookOrbit 3.12.0 adds shareable Story Guides, batch processing for Read-Aloud
-  and Story Guides, and highlight imports from CSV and JSON.
-  Other changes cover audiobook search, achievements, volume names, and security.
-  Full release notes: https://github.com/bookorbit/bookorbit/releases/tag/v3.12.0
+  BookOrbit 3.13.0 adds redesigned dashboards, My Reading and Library Stats,
+  magazine issue organization, CAWPILE ratings, improved notifications,
+  PDF bookmarks, and Story Guide status indicators.
+  Full release notes: https://github.com/bookorbit/bookorbit/releases/tag/v3.13.0
 
 
-  Note for direct upgrades from 3.6 or earlier: Since 3.7, the automatic upstream
-  database migration removes podcast tables, including bookmarks, queues, and
-  listening history. Create a full backup before upgrading; downgrading the image
-  will not restore this data.
-  The optional separate TTS and Read-Aloud workers are not included.
+  Back up your database before updating. This release does not require a
+  PostgreSQL upgrade; the existing pinned database image is preserved to avoid
+  collation-version changes. If a collation mismatch warning appears, follow
+  the upstream index-rebuild guidance rather than changing the image blindly.
+  Direct upgrades from 3.6 or earlier also include the 3.7 migration that
+  removes podcast data. The optional TTS and Read-Aloud workers are not included.
+
 dependencies: []
 storage:
   dataRoot: data
