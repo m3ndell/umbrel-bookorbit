@@ -1,8 +1,8 @@
 # BookOrbit for Umbrel
 
-An independent community app store by **m3ndell**, containing only **BookOrbit 3.12.0**. Not an official store of Umbrel, Big Bear, or BookOrbit.
+An independent community app store by **m3ndell**, containing only **BookOrbit 3.13.0**. Not an official store of Umbrel, Big Bear, or BookOrbit.
 
-This package includes **BookOrbit 3.12.0** with separate mounts for books and audiobooks.
+This package includes **BookOrbit 3.13.0** with separate mounts for books and audiobooks.
 
 ## Installation
 
@@ -70,7 +70,7 @@ Existing podcast keys are not deleted, even though 3.7 no longer uses them.
 
 ## Version and scope
 
-- BookOrbit **3.12.0**, pinned to the published multi-architecture image digest (AMD64 verified).
+- BookOrbit **3.13.0**, pinned to the published multi-architecture image digest (AMD64 verified).
 - PostgreSQL **18 with pgvector**, also pinned to a multi-architecture digest.
 - `linux/amd64` is the verified target platform; ARM64 is not tested for this update.
 - The web reader, library, OPDS, and device integrations are included in the main container.
